@@ -1,0 +1,19 @@
+diff --git a/rimraf.js b/rimraf.js
+index 7771b530caa3e3c9f1b5b758c91f854544763bf3..6ee07f3412331b13540d4760bcdfd43ab58dfbab 100644
+--- a/rimraf.js
++++ b/rimraf.js
+@@ -63,7 +63,13 @@ function rimraf (p, options, cb) {
+     if (!er)
+       return afterGlob(null, [p])
+ 
+-    glob(p, globOpts, afterGlob)
++    if (typeof glob === "function") {
++      glob(p, globOpts, afterGlob)
++    } else {
++      glob.glob(p, globOpts).then(function (results) {
++        afterGlob(null, results)
++      }, afterGlob)
++    }
+   })
+ 
+   function next (er) {
