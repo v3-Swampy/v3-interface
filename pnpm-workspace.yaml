@@ -44,7 +44,7 @@ overrides:
   'v-swap-smart-order-router>ethers': 5.7.2
   graphql: 15.5.0
   graphql-request: 3.4.0
-  'graphql-config@5.1.5>minimatch': 11.0.1
+  'graphql-config@5.1.5>minimatch': 11.0.7
   'hardhat@2.24.2>undici': 6.29.1
   'hardhat@2.24.2>adm-zip': 0.6.1
   'hardhat@2.24.2>uuid': 11.1.1
